@@ -52,13 +52,38 @@ document.addEventListener("DOMContentLoaded", () => {
     // Au clic : on passe à l'autre thème et on enregistre le choix.
     button.addEventListener("click", () => {
         const newTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        applyTheme(newTheme);
+
+        // Le changement lui-même, rangé dans une fonction pour pouvoir le
+        // lancer avec ou sans animation.
+        function changeTheme() {
+            applyTheme(newTheme);
+            updateButton();
+        }
+
+        // Transition douce : startViewTransition() prend une « photo » de la
+        // page avant, exécute changeTheme(), puis fait un fondu entre l'ancien
+        // et le nouvel affichage. La classe « theme-switching », posée sur
+        // <html> le temps du fondu, permet au CSS de régler sa durée
+        // (voir html.theme-switching::view-transition-old / -new).
+        // Si le navigateur ne connaît pas cette fonction, ou si l'utilisateur
+        // a demandé moins d'animations, le thème change directement.
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (document.startViewTransition && !reduceMotion) {
+            const root = document.documentElement;
+            root.classList.add("theme-switching");
+            const transition = document.startViewTransition(changeTheme);
+            // « finished » est une promesse : finally() s'exécute quand le
+            // fondu est terminé, qu'il ait réussi ou non.
+            transition.finished.finally(() => root.classList.remove("theme-switching"));
+        } else {
+            changeTheme();
+        }
+
         try {
             localStorage.setItem(THEME_KEY, newTheme);
         } catch (error) {
             // Enregistrement impossible : le thème change quand même sur cette page.
         }
-        updateButton();
     });
 
     updateButton();

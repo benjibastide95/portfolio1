@@ -1488,6 +1488,15 @@ button:focus-visible {
     box-shadow: 0 0 18px var(--cyan-glow);
 }
 
+/* Fondu entre le mode sombre et le mode clair. theme.js pose la classe
+   « theme-switching » sur <html> pendant le changement : l'ancien affichage
+   (old) s'efface pendant que le nouveau (new) apparaît, en 0,6 seconde. */
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+    animation-duration: 0.6s;
+    animation-timing-function: ease;
+}
+
 html[data-theme="light"] {
     --bg-dark: #f3f5fa;                      /* fond de page clair */
     --bg-darker: #e4e8f2;
