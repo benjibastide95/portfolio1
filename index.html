@@ -96,6 +96,31 @@
             </h1>
         </div>
 
+        <!-- MINI-PARCOURS « MODE AVENTURE » : la carte, le texte et la barre de
+             progression sont remplis par parcours-jeu.js -->
+        <section class="page-section quest" id="quest">
+            <h2>◆ Mon parcours — mode aventure</h2>
+            <p class="quest-help">Explore les niveaux avec les boutons, en cliquant sur la carte, ou avec les flèches ← → du clavier.</p>
+
+            <!-- Carte : les niveaux (boutons ronds) et la fusée sont créés par le script -->
+            <div class="quest-map" id="quest-map"></div>
+
+            <!-- Texte du niveau affiché. aria-live : un lecteur d'écran annonce le changement -->
+            <div class="quest-panel" id="quest-panel" aria-live="polite">
+                <p>Mon parcours détaillé est disponible sur la page <a href="parcours.html">Parcours</a>.</p>
+            </div>
+
+            <!-- Barre de progression + boutons précédent / suivant -->
+            <div class="quest-footer">
+                <button type="button" class="quest-btn" id="quest-prev">‹ Précédent</button>
+                <div class="quest-progress">
+                    <div class="quest-track"><div class="quest-bar" id="quest-bar"></div></div>
+                    <span class="quest-count" id="quest-count"></span>
+                </div>
+                <button type="button" class="quest-btn" id="quest-next">Suivant ›</button>
+            </div>
+        </section>
+
         <section class="page-section">
             <h2>◆ Présentation</h2>
             <div class="intro-hero">
@@ -108,10 +133,8 @@
                         apprentissage autodidacte et mes formations.
                     </p>
                     <p style="margin-top: 12px;">
-                        Rigoureux, adaptable et analytique, je cherche à mettre mes compétences
-                        au service d'une entreprise innovante dans le cadre d'une
-                        <strong>alternance 3j école / 2j entreprise</strong> en Assistant Gestion,
-                        Cybersécurité, Informatique ou Intelligence Artificielle.
+                        Rigoureux, adaptable et analytique, je prépare un <strong>BTS SIO option SLAM</strong>
+                        en alternance chez <strong>Axe Expertise Associés</strong>, à Domont.
                     </p>
                     <p style="margin-top: 12px; font-size: 14px; color: var(--gray);">
                         📍 Sarcelles (95) &nbsp;·&nbsp; ✉ benji.bastide95@gmail.com &nbsp;·&nbsp; ☎ 07 66 86 85 68
@@ -157,6 +180,8 @@
     <script src="main.js"></script>
     <!-- Apparition des blocs quand on fait défiler la page -->
     <script src="reveal.js"></script>
+    <!-- Mini-parcours « mode aventure » (section id="quest") -->
+    <script src="parcours-jeu.js"></script>
 </body>
 
 </html>

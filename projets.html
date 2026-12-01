@@ -76,6 +76,7 @@
                 <button class="tag active" data-filter="all">Tous</button>
                 <button class="tag" data-filter="tp">TPs</button>
                 <button class="tag" data-filter="php">Projets PHP</button>
+                <button class="tag" data-filter="alternance">Alternance</button>
                 <button class="tag" data-filter="certif">Certifications</button>
             </div>
         </div>
@@ -182,7 +183,7 @@
 
             <!-- Projets PHP / MySQL : chaque carte ouvre une page de présentation -->
 
-            <a class="project-card wide" href="tp-php/fairepair.html" data-category="php" data-name="Fair'repair Fairepair PHP réparation vélo">
+            <a class="project-card" href="tp-php/fairepair.html" data-category="php" data-name="Fair'repair Fairepair PHP réparation vélo">
                 <div class="card-glow"></div>
                 <div class="card-border"></div>
                 <div class="card-content">
@@ -228,6 +229,20 @@
                 <div class="card-content">
                     <span class="card-number">14</span>
                     <span class="card-title">AUTH MVC</span>
+                    <span class="card-arrow">→</span>
+                </div>
+            </a>
+
+            <!-- Projet d'alternance : lien externe vers l'application du cabinet.
+                 target="_blank" l'ouvre dans un nouvel onglet ; rel="noopener"
+                 empêche le site ouvert d'agir sur cette page (sécurité). -->
+
+            <a class="project-card" href="https://processus-axeexpertise.fr/" target="_blank" rel="noopener" data-category="alternance" data-name="Processus Axe Expertise alternance cabinet application">
+                <div class="card-glow"></div>
+                <div class="card-border"></div>
+                <div class="card-content">
+                    <span class="card-number">15</span>
+                    <span class="card-title">PROCESSUS AXE</span>
                     <span class="card-arrow">→</span>
                 </div>
             </a>
