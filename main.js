@@ -86,6 +86,36 @@ function initInterface() {
 
     initSearch();
     initKeyboardShortcuts();
+    initBackToTop();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⬆ BOUTON « RETOUR EN HAUT »
+// Le bouton est créé ici, en JavaScript, pour ne pas le recopier dans chaque
+// page HTML. Il n'apparaît qu'après avoir fait défiler la page de 400 px
+// (classe "visible", voir .back-to-top dans style.css).
+// ═══════════════════════════════════════════════════════════════════════════
+
+function initBackToTop() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "back-to-top";
+    button.textContent = "↑";
+    button.setAttribute("aria-label", "Revenir en haut de la page");
+    document.body.appendChild(button);
+
+    // window.scrollY = nombre de pixels déjà défilés vers le bas.
+    // « passive: true » prévient le navigateur que cet écouteur ne bloquera
+    // jamais le défilement, ce qui le garde fluide.
+    window.addEventListener("scroll", () => {
+        button.classList.toggle("visible", window.scrollY > 400);
+    }, { passive: true });
+
+    // Au clic : remontée douce, ou immédiate si l'utilisateur a demandé
+    // moins d'animations.
+    button.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    });
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

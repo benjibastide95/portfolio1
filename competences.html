@@ -148,42 +148,36 @@
 
         <section class="page-section">
             <h2>◆ Compétences techniques transverses</h2>
-            <table class="certa-table">
-                <thead>
-                    <tr>
-                        <th>Domaine</th>
-                        <th>Technologies / Outils</th>
-                        <th>Niveau</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Front-end</td>
-                        <td>HTML5, CSS3, JavaScript</td>
-                        <td><span class="certa-level acquis">Acquis</span></td>
-                    </tr>
-                    <tr>
-                        <td>Back-end</td>
-                        <td>PHP, MySQL, PDO — <a href="projets.html">voir les projets PHP</a></td>
-                        <td><span class="certa-level encours">En cours</span></td>
-                    </tr>
-                    <tr>
-                        <td>Base de données</td>
-                        <td>MySQL, MCD, MLD</td>
-                        <td><span class="certa-level acquis">Acquis</span></td>
-                    </tr>
-                    <tr>
-                        <td>Outils</td>
-                        <td>Git, VS Code, Figma</td>
-                        <td><span class="certa-level encours">En cours</span></td>
-                    </tr>
-                    <tr>
-                        <td>Framework / Librairies</td>
-                        <td>À venir (React, Vue, Laravel…)</td>
-                        <td><span class="certa-level avenir">À venir</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- Jauges : la classe (acquis / encours / avenir) fixe à la fois la
+                 longueur et la couleur de la barre, voir .gauge dans style.css.
+                 Trois paliers seulement, pas de pourcentage inventé. -->
+            <p class="gauge-help">Trois paliers : à venir, en cours, acquis. Voir <a href="projets.html">les projets</a> pour les preuves.</p>
+            <div class="gauges">
+                <div class="gauge acquis">
+                    <div class="gauge-head"><span>HTML5 / CSS3</span><span class="certa-level acquis">Acquis</span></div>
+                    <div class="gauge-track"><div class="gauge-fill"></div></div>
+                </div>
+                <div class="gauge acquis">
+                    <div class="gauge-head"><span>JavaScript</span><span class="certa-level acquis">Acquis</span></div>
+                    <div class="gauge-track"><div class="gauge-fill"></div></div>
+                </div>
+                <div class="gauge encours">
+                    <div class="gauge-head"><span>PHP / PDO</span><span class="certa-level encours">En cours</span></div>
+                    <div class="gauge-track"><div class="gauge-fill"></div></div>
+                </div>
+                <div class="gauge acquis">
+                    <div class="gauge-head"><span>MySQL — MCD, MLD</span><span class="certa-level acquis">Acquis</span></div>
+                    <div class="gauge-track"><div class="gauge-fill"></div></div>
+                </div>
+                <div class="gauge encours">
+                    <div class="gauge-head"><span>Git, VS Code, Figma</span><span class="certa-level encours">En cours</span></div>
+                    <div class="gauge-track"><div class="gauge-fill"></div></div>
+                </div>
+                <div class="gauge avenir">
+                    <div class="gauge-head"><span>Frameworks (React, Vue, Laravel…)</span><span class="certa-level avenir">À venir</span></div>
+                    <div class="gauge-track"><div class="gauge-fill"></div></div>
+                </div>
+            </div>
         </section>
 
         <!-- Pied de page -->
@@ -191,9 +185,9 @@
         <footer class="footer">
             <div class="footer-line"></div>
             <div class="footer-content">
-                <span class="footer-text">© 2026 Benjamin</span>
+                <span class="footer-text">© 2026 Benjamin Bastide</span>
                 <span class="footer-dot">◈</span>
-                <span class="footer-text">Portfolio Futuriste</span>
+                <span class="footer-text">BTS SIO SLAM</span>
             </div>
         </footer>
 
