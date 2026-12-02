@@ -1241,33 +1241,41 @@ button:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   🖼 CARTES PROJETS : VIGNETTE, DESCRIPTION, TECHNOLOGIES
+   🖼 CARTES PROJETS : ICÔNE, DESCRIPTION ET TECHNOLOGIES
    Complète le bloc « CARTES PROJETS » plus haut. z-index: 2 place ces
    éléments au-dessus du halo lumineux (.card-glow) de la carte.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Vignette : hauteur fixe, et object-fit: cover recadre l'image sans la
-   déformer, quelle que soit la largeur de la carte. */
-.card-thumb {
+/* Icône néon de la carte. Le dessin vient de la bibliothèque <symbol> de
+   projets.html ; ici on règle seulement le trait : pas de remplissage
+   (fill: none), couleur du texte (currentColor), bouts arrondis.
+   drop-shadow ajoute le halo lumineux autour du trait. */
+.card-picto {
     position: relative;
     z-index: 2;
     display: block;
-    width: 100%;
-    height: 150px;
-    margin-bottom: 18px;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 10px;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    padding: 11px;
+    color: var(--cyan);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    filter: drop-shadow(0 0 6px var(--cyan-glow));
+    transition: color 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
 }
 
-/* Carte sans capture (application protégée par connexion) : un cadenas */
-.card-thumb-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    background: linear-gradient(135deg, var(--purple-glow), var(--cyan-glow));
+/* Au survol de la carte (et sur les cartes mises en avant) : violet */
+.project-card:hover .card-picto,
+.project-card.featured .card-picto {
+    color: var(--purple);
+    border-color: var(--purple);
+    filter: drop-shadow(0 0 8px var(--purple-glow));
 }
 
 .card-desc {
