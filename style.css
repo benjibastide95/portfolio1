@@ -1241,6 +1241,28 @@ button:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   🎤 VEILLE : PHRASES DE DÉPART POUR L'ORAL
+   .oral = début de phrase que je complète à l'oral, mis en évidence par un
+   trait violet à gauche. .veille-update = date de dernière mise à jour.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page-section .oral {
+    margin-top: 12px;
+    padding: 8px 14px;
+    font-style: italic;
+    color: var(--purple);
+    border-left: 3px solid var(--purple);
+    background: var(--glass-bg);
+    border-radius: 0 6px 6px 0;
+}
+
+.page-section .veille-update {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    🎮 MINI-PARCOURS « MODE AVENTURE » (page d'accueil)
    Le HTML est dans index.html (section id="quest"), la logique dans
    parcours-jeu.js. Les couleurs passent par les variables : le mode clair
