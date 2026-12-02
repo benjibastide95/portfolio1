@@ -1308,42 +1308,34 @@ button:focus-visible {
 
 /* ═══════════════════════════════════════════════════════════════════════════
    🧩 TUILES DE COMPÉTENCES (page Compétences)
-   Une grille de petites tuiles : icône au-dessus, nom en dessous.
-   auto-fill + minmax : le navigateur met autant de tuiles de 130px minimum
+   Une grille de tuiles : logo officiel au-dessus, nom en dessous.
+   auto-fill + minmax : le navigateur met autant de tuiles de 140px minimum
    que la largeur le permet, donc la grille s'adapte seule au téléphone.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Titre d'une famille de compétences, avec sa petite icône */
+/* Titre d'une famille de compétences */
 .page-section .skill-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     padding-bottom: 10px;
     color: var(--cyan);
     border-bottom: 1px solid var(--glass-border);
 }
 
-.skill-title-icon {
-    width: 22px;
-    height: 22px;
-}
-
 .skills {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 16px;
     margin: 18px 0 10px;
 }
 
 .skill {
     display: flex;
-    flex-direction: column; /* icône au-dessus, texte en dessous */
+    flex-direction: column; /* logo au-dessus, texte en dessous */
     align-items: center;
-    gap: 12px;
-    padding: 22px 10px;
+    gap: 14px;
+    padding: 26px 10px;
     text-align: center;
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--white);
     background: var(--glass-bg);
@@ -1359,21 +1351,27 @@ button:focus-visible {
     box-shadow: 0 8px 22px var(--cyan-glow);
 }
 
-.skill-icon {
-    width: 36px;
-    height: 36px;
+/* Logo : object-fit: contain le garde entier, sans le déformer */
+.skill-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
 }
 
-/* Trait des icônes : même réglage que les icônes des cartes de projets */
-.skill-icon,
-.skill-title-icon {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    color: var(--cyan);
-    filter: drop-shadow(0 0 5px var(--cyan-glow));
+/* Le logo GitHub est noir : invisible sur fond sombre. invert(1) inverse ses
+   couleurs (noir -> blanc). En mode clair on le laisse tel quel. */
+.logo-noir {
+    filter: invert(1);
+}
+
+/* Le logo MySQL est bleu foncé : on l'éclaircit en mode sombre. */
+.logo-fonce {
+    filter: brightness(1.9);
+}
+
+html[data-theme="light"] .logo-fonce,
+html[data-theme="light"] .logo-noir {
+    filter: none;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
